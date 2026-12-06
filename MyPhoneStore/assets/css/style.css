@@ -1,0 +1,606 @@
+/* =========================================================
+   MYPHONE STORE — theme lay cam hung tu cac trang TMDT
+   dien thoai VN (topbar + header + category bar do)
+   ========================================================= */
+
+:root {
+    --primary: #E4002B;
+    --primary-dark: #B4001F;
+    --orange: #FF7A00;
+    --ink: #1C1C1E;
+    --bg: #F2F2F5;
+    --card: #FFFFFF;
+    --text: #1C1C1E;
+    --text-mute: #6E6E76;
+    --border: #E5E5EA;
+    --radius-lg: 14px;
+    --radius-md: 8px;
+    --radius-sm: 5px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background: var(--bg);
+    margin: 0;
+    color: var(--text);
+    line-height: 1.55;
+}
+
+h1, h2, h3 { font-family: 'Inter', sans-serif; font-weight: 700; margin: 0 0 12px; }
+a { color: inherit; }
+
+/* ---- Navbar rieng cho trang Admin (don gian hon trang khach) ---- */
+.navbar {
+    background: var(--ink); padding: 14px 28px; display: flex;
+    justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+}
+.navbar .brand { color: #fff; font-size: 19px; font-weight: 700; text-decoration: none; }
+.navbar .brand span { color: var(--primary); }
+.navbar .nav-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.navbar .nav-links a { color: #C6C6CC; text-decoration: none; font-size: 14px; font-weight: 500; }
+.navbar .nav-links a:hover { color: #fff; }
+.navbar .nav-pill { background: var(--primary); color: #fff !important; padding: 7px 15px; border-radius: 999px; }
+
+/* ---- Topbar ---- */
+.topbar { background: var(--ink); font-size: 12.5px; }
+.topbar-inner {
+    max-width: 1240px; margin: 0 auto; padding: 7px 20px;
+    display: flex; justify-content: space-between; align-items: center;
+    color: #C6C6CC; flex-wrap: wrap; gap: 6px;
+}
+.topbar-links { display: flex; gap: 16px; flex-wrap: wrap; }
+.topbar-links a { color: #C6C6CC; text-decoration: none; }
+.topbar-links a:hover { color: #fff; }
+
+/* ---- Main header ---- */
+.main-header { background: #fff; border-bottom: 1px solid var(--border); }
+.main-header-inner {
+    max-width: 1240px; margin: 0 auto; padding: 14px 20px;
+    display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+}
+.main-header .brand {
+    font-size: 24px; font-weight: 700; text-decoration: none; color: var(--ink);
+    flex-shrink: 0;
+}
+.main-header .brand span { color: var(--primary); }
+
+.header-search {
+    flex: 1; min-width: 220px; max-width: 520px;
+    display: flex; border: 2px solid var(--primary); border-radius: 999px; overflow: hidden;
+}
+.header-search input {
+    flex: 1; border: none; padding: 10px 16px; font-size: 14px; font-family: inherit; outline: none;
+}
+.header-search button {
+    background: var(--primary); border: none; color: #fff; padding: 0 18px; cursor: pointer; font-size: 15px;
+}
+
+.header-right { display: flex; align-items: center; gap: 22px; margin-left: auto; }
+.hotline { text-align: right; line-height: 1.3; }
+.hotline-label { display: block; font-size: 11.5px; color: var(--text-mute); }
+.hotline-number { display: block; font-size: 16px; font-weight: 700; color: var(--primary); }
+.nav-cart {
+    position: relative; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 14px;
+    white-space: nowrap;
+}
+.cart-count {
+    background: var(--primary); color: #fff; font-size: 11px; font-weight: 700;
+    padding: 1px 6px; border-radius: 999px; margin-left: 4px;
+}
+
+/* ---- Category bar (do) ---- */
+.category-bar { background: var(--primary); }
+.category-bar-inner {
+    max-width: 1240px; margin: 0 auto; padding: 0 20px;
+    display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
+}
+.category-bar-inner::-webkit-scrollbar { display: none; }
+.category-bar-inner a {
+    color: #fff; text-decoration: none; font-size: 13.5px; font-weight: 500;
+    padding: 11px 14px; white-space: nowrap; display: inline-block;
+}
+.category-bar-inner a:hover { background: var(--primary-dark); }
+.category-bar-inner .cat-all { font-weight: 700; background: var(--primary-dark); }
+
+/* ---- Container ---- */
+.container { max-width: 1240px; margin: 0 auto; padding: 22px 20px 50px; }
+
+/* ---- Hero / promo strip ---- */
+.hero {
+    background: linear-gradient(120deg, var(--primary), var(--primary-dark));
+    border-radius: var(--radius-lg);
+    padding: 30px 34px;
+    margin-bottom: 20px;
+    color: #fff;
+}
+.hero h1 { font-size: 26px; margin-bottom: 6px; }
+.hero p { color: #FFD9DE; font-size: 14px; margin: 0; }
+
+/* ---- Brand quick chips ---- */
+.brand-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.brand-chip {
+    padding: 7px 15px; border-radius: 999px; border: 1px solid var(--border);
+    background: #fff; font-size: 13px; font-weight: 600; text-decoration: none; color: var(--text);
+}
+.brand-chip:hover { border-color: var(--primary); color: var(--primary); }
+.brand-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* ---- Trust bar ---- */
+.trust-bar {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px; margin: 24px 0 6px;
+}
+.trust-item {
+    background: #fff; border: 1px solid var(--border); border-radius: var(--radius-md);
+    padding: 14px; display: flex; gap: 10px; align-items: flex-start;
+}
+.trust-item .icon {
+    width: 34px; height: 34px; flex-shrink: 0; border-radius: 8px;
+    background: #FFEAEE; color: var(--primary);
+    display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700;
+}
+.trust-item h4 { margin: 0 0 2px; font-size: 13.5px; font-weight: 600; }
+.trust-item p { margin: 0; font-size: 12px; color: var(--text-mute); }
+
+/* ---- Search / Filter bar ---- */
+.filter-bar {
+    background: var(--card); padding: 14px; border-radius: var(--radius-md);
+    margin-bottom: 18px; display: flex; gap: 10px; flex-wrap: wrap; border: 1px solid var(--border);
+}
+.filter-bar input, .filter-bar select {
+    padding: 9px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+    font-family: inherit; font-size: 13.5px; background: #fff;
+}
+.filter-bar input { flex: 1; min-width: 180px; }
+.filter-bar input:focus, .filter-bar select:focus,
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(228,0,43,0.12);
+}
+
+/* ---- Product grid ---- */
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+.product-card {
+    position: relative; background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius-md); padding: 14px; text-align: left;
+    transition: box-shadow .15s, border-color .15s;
+    text-decoration: none; color: var(--text); display: flex; flex-direction: column;
+}
+.product-card:hover { box-shadow: 0 6px 18px rgba(28,28,30,0.09); border-color: #D8D8DE; }
+.product-card img { width: 100%; height: 150px; object-fit: contain; margin-bottom: 10px; }
+.product-card h3 {
+    font-family: 'Inter', sans-serif; font-weight: 600; font-size: 14px;
+    margin: 0 0 6px; min-height: 38px; color: var(--text);
+}
+.discount-badge {
+    position: absolute; top: 12px; left: 12px; background: var(--orange); color: #fff;
+    font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; z-index: 1;
+}
+.spec-chips { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 8px; }
+.spec-chip { font-size: 11px; background: #F0F0F3; color: var(--text-mute); padding: 2px 8px; border-radius: 4px; }
+.price-old { text-decoration: line-through; color: #A6A6AD; font-size: 12.5px; margin-right: 6px; }
+.price-new { color: var(--primary); font-weight: 700; font-size: 17px; }
+.installment-tag { font-size: 11.5px; color: #2FA968; font-weight: 600; margin-top: 3px; }
+.buy-now-tag {
+    margin-top: 10px; text-align: center; background: var(--primary); color: #fff;
+    padding: 8px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 700;
+}
+.product-card:hover .buy-now-tag { background: var(--primary-dark); }
+
+/* ---- Buttons ---- */
+.btn {
+    display: inline-block; padding: 11px 20px; border-radius: var(--radius-sm); border: none;
+    background: var(--primary); color: #fff; cursor: pointer; text-decoration: none;
+    font-size: 14px; font-weight: 700; font-family: inherit; transition: background .15s;
+}
+.btn:hover { background: var(--primary-dark); }
+.btn:active { transform: scale(0.98); }
+.btn-danger { background: #fff; color: #D64545; border: 1px solid #F3C6C6; }
+.btn-danger:hover { background: #FFF3F3; }
+.btn-outline { background: #fff; color: var(--ink); border: 1px solid var(--border); }
+.btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+/* ---- Forms ---- */
+.form-box {
+    max-width: 430px; margin: 26px auto; background: var(--card); padding: 30px;
+    border-radius: var(--radius-lg); border: 1px solid var(--border);
+}
+.form-box h2 { text-align: center; margin-bottom: 20px; }
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 13.5px; }
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+    box-sizing: border-box; font-family: inherit; font-size: 14px;
+}
+.error-msg { background: #FFF1F0; color: #C42B1C; border: 1px solid #FFD3CD; padding: 12px 14px; border-radius: var(--radius-sm); margin-bottom: 15px; font-size: 14px; }
+.success-msg { background: #EDFBF3; color: #1D8348; border: 1px solid #BFEBD2; padding: 12px 14px; border-radius: var(--radius-sm); margin-bottom: 15px; font-size: 14px; }
+
+/* ---- Table ---- */
+table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border); }
+table th, table td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; font-size: 13.5px; }
+table th { background: var(--ink); color: #EDEDED; font-weight: 600; font-size: 12.5px; }
+table tr:last-child td { border-bottom: none; }
+
+/* ---- Pagination ---- */
+.pagination { display: flex; gap: 6px; justify-content: center; margin-top: 22px; }
+.pagination a, .pagination span {
+    padding: 8px 13px; border-radius: var(--radius-sm); background: #fff; color: var(--text);
+    text-decoration: none; border: 1px solid var(--border); font-size: 13.5px; font-weight: 500;
+}
+.pagination .active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* ---- Badges (order status) ---- */
+.badge { padding: 4px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 600; color: #fff; display: inline-block; }
+.badge-AWAITING_PAYMENT { background: #C77DFF; }
+.badge-PENDING   { background: var(--orange); }
+.badge-CONFIRMED { background: #2F80ED; }
+.badge-SHIPPING  { background: #9451D6; }
+.badge-COMPLETED { background: #2FA968; }
+.badge-CANCELLED { background: #8A8D9F; }
+
+.text-right { text-align: right; }
+.mt-20 { margin-top: 20px; }
+
+/* ---- Footer ---- */
+footer.site-footer { text-align: left; padding: 0; margin-top: 44px !important; background: var(--ink); }
+.footer-grid {
+    max-width: 1240px; margin: 0 auto; display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: 28px; padding: 36px 20px 22px;
+}
+.footer-grid h4 { color: #fff; font-size: 13.5px; margin-bottom: 12px; font-weight: 600; }
+.footer-grid p, .footer-grid a { color: #9C9CA6; font-size: 13px; line-height: 1.85; text-decoration: none; display: block; }
+.footer-grid a:hover { color: #fff; }
+.footer-grid p b { color: #D2D2D8; }
+.newsletter { display: flex; margin-top: 10px; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid #3A3A3E; }
+.newsletter input { flex: 1; border: none; background: #2A2A2E; color: #fff; padding: 9px 10px; font-size: 12.5px; }
+.newsletter button { border: none; background: var(--primary); color: #fff; padding: 0 14px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.footer-bottom { border-top: 1px solid #2E2E32; text-align: center; padding: 14px 20px; color: #7A7A82; font-size: 12px; }
+
+/* ---- Responsive ---- */
+@media (max-width: 720px) {
+    .main-header-inner { flex-wrap: wrap; }
+    .header-search { order: 3; max-width: 100%; }
+    .hotline { display: none; }
+    .hero { padding: 24px 20px; }
+    .container { padding: 16px 14px 40px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* =========================================================
+   Chi tiet san pham, gio hang, checkout — bo cuc chi tiet
+   ========================================================= */
+
+.breadcrumb { font-size: 13px; color: var(--text-mute); margin-bottom: 16px; }
+.breadcrumb a { color: var(--text-mute); text-decoration: none; }
+.breadcrumb a:hover { color: var(--primary); }
+.breadcrumb .sep { margin: 0 6px; color: #C7C7CD; }
+
+.pd-layout { display: flex; gap: 30px; flex-wrap: wrap; background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; }
+.pd-gallery { flex: 1; min-width: 260px; max-width: 360px; }
+.pd-gallery img { width: 100%; aspect-ratio: 1/1; object-fit: contain; background: #F6F6F8; border-radius: var(--radius-md); }
+.pd-info { flex: 1.4; min-width: 300px; }
+.pd-info h1 { font-size: 22px; margin-bottom: 8px; }
+.pd-brand { display: inline-block; font-size: 12px; color: var(--text-mute); background: #F0F0F3; padding: 3px 10px; border-radius: 5px; margin-bottom: 10px; }
+.pd-price-row { display: flex; align-items: baseline; gap: 10px; margin: 6px 0 4px; }
+.pd-price-row .price-new { font-size: 27px; }
+.pd-price-row .discount-badge { position: static; }
+.pd-specs {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px; margin: 16px 0; padding: 15px; background: #F6F6F8; border-radius: var(--radius-md);
+}
+.pd-specs div { font-size: 13px; }
+.pd-specs .label { color: var(--text-mute); display: block; font-size: 11.5px; margin-bottom: 2px; }
+.pd-buybox { display: flex; align-items: center; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+
+.qty-stepper { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+.qty-stepper button { width: 32px; height: 36px; border: none; background: #F6F6F8; cursor: pointer; font-size: 15px; font-weight: 600; }
+.qty-stepper button:hover { background: #ECECEF; }
+.qty-stepper input { width: 44px; height: 36px; border: none; text-align: center; font-size: 14px; font-family: inherit; }
+
+.cart-layout { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+.cart-items { flex: 2; min-width: 320px; }
+.order-summary {
+    flex: 1; min-width: 270px; background: #fff; border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 22px; position: sticky; top: 20px;
+}
+.order-summary h3 { font-size: 15.5px; margin-bottom: 14px; }
+.order-summary .row { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 9px; color: var(--text-mute); }
+.order-summary .row.total { color: var(--text); font-weight: 700; font-size: 16.5px; border-top: 1px solid var(--border); padding-top: 12px; margin-top: 4px; }
+.order-summary .btn { width: 100%; text-align: center; margin-top: 14px; }
+.cart-title { font-size: 19px; margin-bottom: 16px; }
+.cart-title-count { color: var(--text-mute); font-weight: 500; font-size: 14px; }
+
+.cart-row {
+    display: flex; align-items: center; gap: 16px; background: #fff;
+    border: 1px solid var(--border); border-radius: var(--radius-md);
+    padding: 16px; margin-bottom: 12px; transition: box-shadow .15s, border-color .15s;
+}
+.cart-row:hover { box-shadow: 0 4px 14px rgba(28,28,30,0.06); border-color: #D8D8DE; }
+.cart-row img { width: 72px; height: 72px; object-fit: contain; background: #F6F6F8; border-radius: 10px; flex-shrink: 0; padding: 6px; }
+.cart-row-info { flex: 1.6; min-width: 160px; display: flex; flex-direction: column; gap: 4px; }
+.cart-row .cart-name { font-size: 14.5px; font-weight: 600; color: var(--text); text-decoration: none; }
+.cart-row .cart-name:hover { color: var(--primary); }
+.cart-row .cart-price { color: var(--text-mute); font-size: 13px; }
+.cart-row .cart-price .price-old { text-decoration: line-through; color: #C7C7CD; margin-left: 6px; font-size: 12px; }
+.cart-row .cart-subtotal { flex: 0 0 110px; font-weight: 700; color: var(--primary); text-align: right; font-family: 'Space Grotesk', 'Inter', sans-serif; font-size: 15px; }
+.remove-icon-btn {
+    flex-shrink: 0; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;
+    border-radius: 50%; color: #B5B5BC; text-decoration: none; font-size: 15px; transition: background .15s, color .15s;
+}
+.remove-icon-btn:hover { background: #FFF1F0; color: #D64545; }
+.back-shopping-link { margin-top: 8px; }
+
+.empty-cart {
+    background: #fff; border: 1px dashed var(--border); border-radius: var(--radius-lg);
+    padding: 60px 20px; text-align: center; color: var(--text-mute);
+}
+.empty-cart-icon { font-size: 46px; margin-bottom: 14px; }
+.empty-cart h3 { color: var(--text); margin-bottom: 8px; }
+.empty-cart p { margin-bottom: 20px; }
+
+.checkout-cta { width: 100%; text-align: center; font-size: 14.5px; padding: 13px; }
+.summary-trust {
+    display: flex; justify-content: space-between; margin-top: 14px; padding-top: 14px;
+    border-top: 1px solid var(--border); font-size: 11.5px; color: var(--text-mute);
+}
+
+/* ---- Diem noi bat san pham ---- */
+.highlight-list { list-style: none; padding: 0; margin: 14px 0 4px; display: flex; flex-direction: column; gap: 8px; }
+.highlight-list li {
+    position: relative; padding-left: 24px; font-size: 13.5px; color: var(--text);
+}
+.highlight-list li::before {
+    content: "✓"; position: absolute; left: 0; top: 0;
+    color: #2FA968; font-weight: 700; font-size: 13px;
+}
+
+/* ---- Tab thong tin san pham (mo ta / bao hanh / van chuyen) ---- */
+.pd-tabs { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); margin-top: 18px; overflow: hidden; }
+.pd-tab-buttons { display: flex; border-bottom: 1px solid var(--border); overflow-x: auto; }
+.pd-tab-btn {
+    border: none; background: none; padding: 15px 20px; font-size: 13.5px; font-weight: 600;
+    color: var(--text-mute); cursor: pointer; white-space: nowrap; border-bottom: 2px solid transparent;
+    font-family: inherit;
+}
+.pd-tab-btn:hover { color: var(--text); }
+.pd-tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+.pd-tab-panel { padding: 22px 26px; font-size: 13.5px; color: var(--text); }
+.pd-tab-panel p { color: var(--text-mute); line-height: 1.8; margin: 0 0 14px; }
+.pd-tab-panel p:last-child { margin-bottom: 0; }
+.policy-list { margin: 0; padding-left: 20px; color: var(--text-mute); line-height: 2; }
+
+/* ---- Thanh tien trinh checkout ---- */
+.checkout-steps { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
+.checkout-steps .step { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--text-mute); font-weight: 600; }
+.checkout-steps .step.active { color: var(--primary); }
+.checkout-steps .step.done { color: #2FA968; }
+.checkout-steps .dot {
+    width: 24px; height: 24px; border-radius: 50%; background: #EDEDF0; color: var(--text-mute);
+    display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;
+}
+.checkout-steps .step.active .dot { background: var(--primary); color: #fff; }
+.checkout-steps .step.done .dot { background: #2FA968; color: #fff; }
+.checkout-steps .step-line { width: 40px; height: 2px; background: var(--border); }
+
+/* ---- Cac khoi trong form checkout ---- */
+.checkout-section {
+    background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 22px; margin-bottom: 16px;
+}
+.checkout-section h3 { font-size: 15.5px; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+.section-num {
+    width: 24px; height: 24px; border-radius: 50%; background: var(--primary); color: #fff;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 12.5px; flex-shrink: 0;
+}
+
+/* ---- Lua chon phuong thuc thanh toan ---- */
+.payment-option {
+    display: block; border: 1px solid var(--border); border-radius: var(--radius-md);
+    padding: 14px; margin-bottom: 10px; cursor: pointer; transition: border-color .15s, background .15s;
+}
+.payment-option:has(input:checked) { border-color: var(--primary); background: #FFF5F6; }
+.payment-option input { display: none; }
+.payment-option-body { display: flex; align-items: center; gap: 12px; }
+.payment-icon { font-size: 22px; }
+.payment-title { font-size: 14px; font-weight: 600; }
+.payment-desc { font-size: 12.5px; color: var(--text-mute); margin-top: 2px; }
+.bank-info {
+    margin-top: 4px; background: #F6F6F8; border-radius: var(--radius-sm);
+    padding: 12px 14px; font-size: 13px; color: var(--text-mute); line-height: 1.8;
+}
+
+/* ---- Muc tom tat don hang co anh (checkout) ---- */
+.summary-item { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.summary-item img { width: 46px; height: 46px; object-fit: contain; background: #F6F6F8; border-radius: 6px; flex-shrink: 0; }
+.summary-item-info { flex: 1; min-width: 0; }
+.summary-item-name { font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.summary-item-qty { font-size: 12px; color: var(--text-mute); }
+.summary-item-price { font-size: 13px; font-weight: 600; color: var(--primary); white-space: nowrap; }
+
+/* ---- Chon mau san pham ---- */
+.pd-buybox-wrap { margin-top: 20px; }
+.color-picker { margin-bottom: 16px; }
+.color-picker-label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+.color-options { display: flex; gap: 8px; flex-wrap: wrap; }
+.color-chip {
+    border: 1.5px solid var(--border); border-radius: 999px; padding: 7px 16px;
+    font-size: 13px; cursor: pointer; user-select: none; transition: border-color .15s, background .15s;
+    background: #fff;
+}
+.color-chip input { display: none; }
+.color-chip.selected, .color-chip:has(input:checked) { border-color: var(--primary); background: #FFF5F6; color: var(--primary); font-weight: 600; }
+.cart-color-tag, .summary-item-color {
+    display: inline-block; font-size: 12px; color: var(--text-mute); background: #F0F0F3;
+    padding: 1px 8px; border-radius: 4px; margin-top: 3px;
+}
+
+/* ---- Khung ma QR chuyen khoan (trang dat hang thanh cong) ---- */
+.qr-box {
+    margin: 22px 0; padding: 20px; background: #F6F6F8; border-radius: var(--radius-md);
+    border: 1px dashed var(--border);
+}
+.qr-image { width: 220px; height: 220px; object-fit: contain; background: #fff; border-radius: 8px; padding: 8px; border: 1px solid var(--border); }
+.qr-note { color: var(--text-mute); font-size: 12.5px; margin-top: 12px; line-height: 1.7; }
+
+/* ---- Trang quen mat khau / dat lai mat khau ---- */
+.forgot-link { display: block; text-align: right; font-size: 13px; margin: -8px 0 14px; }
+.forgot-link a { color: var(--primary); text-decoration: none; }
+.forgot-link a:hover { text-decoration: underline; }
+
+/* ---- Dashboard admin: the thong ke + khung bieu do ---- */
+.stat-cards {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+}
+.stat-card {
+    background: #fff; border: 1px solid var(--border); border-radius: var(--radius-md);
+    padding: 18px; display: flex; align-items: center; gap: 14px;
+}
+.stat-icon {
+    width: 46px; height: 46px; border-radius: 12px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 20px;
+}
+.stat-value { font-size: 19px; font-weight: 700; font-family: 'Space Grotesk', 'Inter', sans-serif; }
+.stat-label { font-size: 12.5px; color: var(--text-mute); margin-top: 2px; }
+
+.chart-box {
+    background: #fff; border: 1px solid var(--border); border-radius: var(--radius-md);
+    padding: 20px; margin-top: 18px;
+}
+.chart-box h3 { font-size: 15px; margin-bottom: 14px; }
+.chart-box h4 { font-size: 13.5px; margin: 0 0 12px; color: var(--text); }
+.chart-grid {
+    display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px;
+}
+.chart-grid .chart-box { margin-top: 0; }
+@media (max-width: 800px) {
+    .chart-grid { grid-template-columns: 1fr; }
+}
+
+/* ---- Khoi tim kiem doanh thu gop chung (Dashboard) ---- */
+.revenue-search-box {
+    background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 22px; margin-top: 20px;
+}
+.revenue-search-header {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+}
+.revenue-search-header h3 { margin: 0; font-size: 16px; }
+.revenue-search-form { display: flex; align-items: center; gap: 10px; }
+.revenue-search-form label { font-size: 13.5px; font-weight: 600; }
+.revenue-search-form input[type="date"] {
+    padding: 9px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-family: inherit; font-size: 14px;
+}
+.revenue-search-hint { color: var(--text-mute); font-size: 12.5px; margin: 10px 0 18px; }
+
+.revenue-result-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;
+}
+.revenue-result-item {
+    background: #F6F6F8; border-radius: var(--radius-md); padding: 14px;
+    display: flex; flex-direction: column; gap: 4px;
+}
+.revenue-result-label { font-size: 12px; color: var(--text-mute); font-weight: 600; }
+.revenue-result-value { font-size: 18px; font-weight: 700; color: var(--primary); }
+.revenue-result-sub { font-size: 11.5px; color: var(--text-mute); }
+
+.month-compare {
+    margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border);
+}
+.month-compare-text { font-size: 13.5px; margin: 14px 0 10px; }
+.month-compare-header { margin-bottom: 14px; }
+.month-compare-title { font-size: 14px; font-weight: 600; }
+
+.month-compare-form-grid {
+    display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap;
+}
+.compare-side {
+    background: #F6F6F8; border-radius: var(--radius-md); padding: 14px 18px;
+    display: flex; flex-direction: column; gap: 8px; align-items: center; min-width: 200px;
+}
+.compare-side label { font-size: 12px; font-weight: 600; color: var(--text-mute); }
+.compare-side-selects { display: flex; gap: 6px; }
+.compare-side-selects select {
+    padding: 7px 9px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+    font-family: inherit; font-size: 13px; background: #fff;
+}
+.compare-side-value { font-size: 16px; font-weight: 700; color: var(--primary); font-family: 'Space Grotesk', 'Inter', sans-serif; }
+.compare-vs {
+    font-size: 13px; font-weight: 700; color: #fff; background: var(--ink);
+    width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+}
+.trend-up { color: #2FA968; font-weight: 700; }
+.trend-down { color: #D64545; font-weight: 700; }
+.trend-neutral { color: var(--text-mute); font-style: italic; }
+
+/* ---- Bieu do vong tron co chu o giua ----
+   donut-wrap la khung VUONG chi chua canvas (khong con legend chung canvas),
+   nen vong tron Chart.js luon nam DUNG GIUA khung -> chu o giua canh chuan bang CSS.
+   Lo trong cua donut = 72% duong kinh (cutout: '72%'), vong trang o giua lay 62%
+   de LUON nho hon lo trong, khong bao gio de len vien mau cua vong. */
+.donut-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 280px;
+    aspect-ratio: 1 / 1;
+    margin: 10px auto 18px;
+}
+.donut-wrap canvas { width: 100% !important; height: 100% !important; display: block; }
+.donut-center {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 62%; height: 62%;
+    border-radius: 50%;
+    background: #fff;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; pointer-events: none;
+}
+.donut-center-value { display: block; font-size: 32px; line-height: 1.1; font-weight: 700; color: var(--primary); font-family: 'Space Grotesk', 'Inter', sans-serif; }
+.donut-center-label { display: block; font-size: 12px; color: var(--text-mute); margin-top: 4px; line-height: 1.3; }
+
+/* ---- Chu thich tu dung (ten + so luong + %) nam duoi bieu do vong tron ---- */
+.custom-legend {
+    max-width: 380px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px;
+}
+.legend-item {
+    display: flex; align-items: center; gap: 10px; font-size: 13px;
+    padding: 8px 12px; background: #F6F6F8; border-radius: var(--radius-sm);
+}
+.legend-dot { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+.legend-name { flex: 1; color: var(--text); font-weight: 500; }
+.legend-value { color: var(--text-mute); font-weight: 600; white-space: nowrap; }
+
+/* ---- Lam dep tong the Dashboard: bong do nhe, vien nhan mau, hover ---- */
+.stat-card {
+    box-shadow: 0 1px 3px rgba(28,28,30,0.05);
+    transition: transform .15s, box-shadow .15s;
+    border-top: 3px solid transparent;
+}
+.stat-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(28,28,30,0.08); }
+.stat-card:nth-child(1) { border-top-color: var(--primary); }
+.stat-card:nth-child(2) { border-top-color: #2F80ED; }
+.stat-card:nth-child(3) { border-top-color: #7C3AED; }
+.stat-card:nth-child(4) { border-top-color: #2FA968; }
+
+.chart-box {
+    box-shadow: 0 1px 3px rgba(28,28,30,0.04);
+    transition: box-shadow .15s;
+}
+.chart-box:hover { box-shadow: 0 6px 18px rgba(28,28,30,0.07); }
+
+.revenue-search-box { box-shadow: 0 2px 8px rgba(28,28,30,0.05); }
+.revenue-search-header h3 { display: flex; align-items: center; gap: 8px; }
+.revenue-result-item {
+    transition: transform .15s, box-shadow .15s;
+    border: 1px solid transparent;
+}
+.revenue-result-item:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(28,28,30,0.06); border-color: var(--border); }
+.revenue-result-value { font-family: 'Space Grotesk', 'Inter', sans-serif; }
+
+/* ---- Trang thai khong co du lieu trong 1 khung bieu do ---- */
+.chart-empty {
+    height: 180px; display: flex; align-items: center; justify-content: center;
+    color: var(--text-mute); font-size: 13px; text-align: center;
+    background: #FAFAFB; border-radius: var(--radius-sm); border: 1px dashed var(--border);
+}
